@@ -166,9 +166,8 @@ backendFrame.src=APPS_SCRIPT_URL+'?bridge=1';
 
 window.addEventListener('message', function(event) {
   const trustedOrigin =
-    event.origin === 'https://script.google.com' ||
-    event.origin === 'https://script.googleusercontent.com' ||
-    event.origin.endsWith('.script.googleusercontent.com');
+  event.origin === 'https://script.google.com' ||
+  event.origin.endsWith('-script.googleusercontent.com');
 
   if (!trustedOrigin) return;
 
