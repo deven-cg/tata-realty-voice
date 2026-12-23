@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Permissions-Policy" content="microphone=(self)">
+<title>Credgenics × Tata Realty | AI Voicebot</title>
+<style>
+:root{--navy:#142f46;--blue:#245a7d;--gold:#c7a76b;--bg:#f3f6f8;--ink:#20303d;--muted:#6c7c89;--line:#e2e8ed;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#122b40,#285574);color:white;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:13px}.logo{height:44px;width:44px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:#e4c991;font-weight:bold;font-size:21px}
+h1{font-size:19px;margin:0 0 4px}.subtitle{font-size:12px;color:#d2dce4}.tag{font-size:10px;border:1px solid #8299aa;border-radius:20px;padding:7px 10px}
+main{max-width:1440px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:300px minmax(350px,1fr) 290px;gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #19384c0a}
+.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.head h2{font-size:14px;margin:0}
+.pad{padding:14px 16px}.field{display:block;font-size:11px;font-weight:bold;color:#526777;margin:0 0 6px}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:12px Arial;margin-bottom:12px}
+textarea{min-height:65px;resize:vertical}.btn{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:white;color:#415768;font-size:11px;cursor:pointer}
+.primary{background:#19435f;color:white;border-color:#19435f}.gold{background:#f6f0e4;color:#735a2c;border-color:#eadfc8}.btn:disabled{opacity:.5}
+.full{width:100%}.status{font-size:11px;color:var(--green)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;padding:12px 15px 0}.pill{border:1px solid var(--line);background:white;border-radius:20px;padding:7px 10px;font-size:10px;cursor:pointer}.pill.active{background:#eaf1f6;border-color:#91adbf;color:#193f58;font-weight:bold}
+.project-status{margin:12px 15px 0;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#f5f8fa;font-size:11px;color:#526777}
+.chat{height:390px;overflow:auto;padding:16px;background:#fcfdfe}.bubble{max-width:88%;padding:11px 13px;border-radius:12px;margin:0 0 10px;font-size:12px;line-height:1.55;white-space:pre-wrap}.assistant{background:#edf3f6;border:1px solid #e1e9ee;border-top-left-radius:4px}.customer{background:#19435f;color:white;margin-left:auto;border-top-right-radius:4px}
+.composer{padding:12px 15px;border-top:1px solid var(--line)}.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.hint{font-size:10px;color:var(--muted);margin-left:auto}.toast{font-size:11px;color:#9b6427;min-height:17px;margin-top:7px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.stat{background:#f5f8fa;border-radius:9px;padding:10px}.stat b{display:block;font-size:20px;color:#1d4865}.stat span{font-size:10px;color:var(--muted)}
+.telemetry{font-size:11px;line-height:1.8;padding:12px 15px;color:#536777}.telemetry b{color:#243e50}.records{padding:10px 14px;max-height:180px;overflow:auto}.record{font-size:10px;padding:8px 0;border-bottom:1px solid var(--line)}.record small{color:var(--muted)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.quick button{font-size:10px}
+.note{font-size:10px;color:var(--muted);line-height:1.5}.footer{max-width:1440px;margin:0 auto 20px;padding:0 16px;color:#85929c;font-size:10px}
+@media(max-width:1050px){main{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}.left{grid-column:1}.right{grid-column:2}}
+@media(max-width:650px){main{grid-template-columns:1fr}.center,.left,.right{grid-column:1;grid-row:auto}header{padding:15px}.chat{height:330px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">C</div><div><h1>Credgenics × Tata Realty AI Voicebot</h1><div class="subtitle">Customer Engagement & Lead Conversion Simulator</div></div></div>
+ <div class="tag">DEMONSTRATION ENVIRONMENT</div>
+</header>
+
+<main>
+ <aside class="card left">
+  <div class="head"><h2>Bot Routing & CRM Capture</h2><span class="status">● Ready</span></div>
+  <div class="pad">
+   <label class="field" for="project">Project Module</label>
+   <select id="project">
+    <option value="">Automatic project identification</option>
+    <option value="ORBIS">Orbis Phase 1 — Ghansoli · Residential</option>
+    <option value="PARK">Intellion Park — Navi Mumbai · Commercial</option>
+    <option value="SQUARE">Intellion Square — Goregaon East · Commercial</option>
+   </select>
+
+   <label class="field" for="callCondition">Call Condition</label>
+   <select id="callCondition">
+    <option>After-Hours AI</option>
+    <option>Operating Hours — All Executives Busy</option>
+    <option>Post-Website Enquiry First-Call Journey</option>
+   </select>
+
+   <label class="field" for="language">Language</label>
+   <select id="language"><option>English</option><option>Hindi</option><option>Marathi</option></select>
+
+   <label class="field" for="buyerName">Buyer / Enquirer Name</label>
+   <input id="buyerName" placeholder="Enter name (optional)">
+
+   <label class="field" for="buyerPhone">Phone Number</label>
+   <input id="buyerPhone" type="tel" placeholder="Enter phone number (optional)">
+
+   <label class="field" for="configuration">Configuration / Space Requirement</label>
+   <input id="configuration" placeholder="e.g. 2 BHK, 3 BHK or office space">
+
+   <label class="field" for="budget">Budget / Requirement</label>
+   <input id="budget" placeholder="Indicative budget or area requirement">
+
+   <label class="field" for="timeline">Purchase / Leasing Timeline</label>
+   <select id="timeline"><option value="">Select timeline</option><option>Immediate</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>More than 6 months</option><option>Just exploring</option></select>
+
+   <label class="field" for="purpose">Purpose</label>
+   <select id="purpose"><option value="">Select purpose</option><option>Self-use</option><option>Investment</option><option>Business / Office use</option><option>Other</option></select>
+
+   <label class="field" for="visitDate">Preferred Site Visit Date (optional)</label>
+   <input id="visitDate" type="date">
+   <label class="field" for="visitTime">Preferred Site Visit Time (optional)</label>
+   <input id="visitTime" type="time">
+   <label class="field" for="visitors">Number of Visitors (optional)</label>
+   <input id="visitors" type="number" min="1" max="20" placeholder="e.g. 2">
+
+   <label style="font-size:11px;display:flex;gap:7px;align-items:flex-start;margin:3px 0 12px">
+    <input type="checkbox" id="consent" style="width:auto;margin:0">
+    I have the customer's consent to save these contact details in this demo CRM.
+   </label>
+
+   <button class="btn primary full" id="saveLead">Log Lead & Simulate WhatsApp Ack</button>
+   <button class="btn full" id="reset" style="margin-top:7px">Reset Conversation</button>
+   <div class="toast" id="ackStatus">WhatsApp/SMS acknowledgement: Not triggered.</div>
+   <p class="note">The acknowledgement is simulated for demonstration. No WhatsApp or SMS is sent.</p>
+  </div>
+ </aside>
+
+ <section class="card center">
+  <div class="head"><h2>Live Voicebot Transcript</h2><span class="status" id="connection">Connecting…</span></div>
+  <div class="pills">
+   <button class="pill active" data-module="Auto-detect">All Journeys</button>
+   <button class="pill" data-module="Presales">Presales</button>
+   <button class="pill" data-module="Site Visits">Site Visits</button>
+   <button class="pill" data-module="Enquiry">Enquiry</button>
+  </div>
+  <div class="project-status" id="projectStatus">Project: Awaiting customer query or manual selection.</div>
+  <div class="chat" id="chat"><div class="bubble assistant">Welcome to the Tata Realty AI Voice Assistant demonstration. I can help you explore Orbis Phase 1, Intellion Park or Intellion Square, answer project questions and capture a callback or site-visit request. How may I assist you?</div></div>
+  <div class="composer">
+   <div class="quick">
+    <button class="btn" data-prompt="Please tell me about the project and its key features.">Project Overview</button>
+    <button class="btn" data-prompt="Please share the amenities and facilities available.">Amenities & Facilities</button>
+    <button class="btn" data-prompt="I would like to request a site visit.">Request Site Visit</button>
+    <button class="btn" data-prompt="I would like a callback from the PreSales team.">Talk to PreSales</button>
+   </div>
+   <textarea id="message" placeholder="Type your message or use Speak to talk to the assistant…"></textarea>
+   <div class="actions">
+    <button class="btn gold" id="mic">🎙 Speak</button>
+    <button class="btn primary" id="send">Send</button>
+    <button class="btn" id="stop">Stop Voice</button>
+    <label style="font-size:10px"><input type="checkbox" id="speakReplies" checked style="width:auto;margin:0 3px 0 0">Speak replies</label>
+    <span class="hint">Chrome microphone permission required</span>
+   </div>
+   <div class="toast" id="toast"></div>
+  </div>
+ </section>
+
+ <aside class="card right">
+  <div class="head"><h2>CRM & Intent Telemetry</h2><button class="btn" id="refresh">Refresh</button></div>
+  <div class="telemetry">
+   <div><b>Toll-Free:</b> 1800-212-5567 (display only; not connected)</div>
+   <div><b>Call Scenario:</b> <span id="telemetryMode">After-Hours AI</span></div>
+   <div><b>Active Module:</b> <span id="telemetryProject">Awaiting identification</span></div>
+   <div><b>Captured Intent:</b> <span id="telemetryIntent">Greeting</span></div>
+   <div><b>Site Visit Slot:</b> <span id="visitSlot">Not booked</span></div>
+   <div><b>Escalation:</b> <span id="escalation">AI handling</span></div>
+   <div><b>WhatsApp/SMS:</b> <span id="waTelemetry">Not triggered</span></div>
+  </div>
+  <div class="head"><h2>CRM Overview</h2></div>
+  <div class="statgrid">
+   <div class="stat"><b id="leads">–</b><span>Leads</span></div>
+   <div class="stat"><b id="visits">–</b><span>Site Visit Requests</span></div>
+   <div class="stat"><b id="enquiries">–</b><span>Enquiries</span></div>
+   <div class="stat"><b id="calls">–</b><span>Call Logs</span></div>
+  </div>
+  <div class="head"><h2>Recent CRM Activity</h2></div>
+  <div class="records" id="records"><small>Loading records…</small></div>
+  <div class="pad note">Disclaimer: Demonstration only. Pricing, inventory, offers and appointment availability require confirmation by Tata Realty. No live telephony, WhatsApp or booking integration.</div>
+ </aside>
+</main>
+<div class="footer">Credgenics CXM demonstration • Google Sheets CRM • Do not enter real customer or confidential information during prototype testing.</div>
+
+<script>
+let history=[],busy=false,currentProjectName='',currentIntent='Greeting';
+const $=id=>document.getElementById(id);
+function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('chat').appendChild(el);$('chat').scrollTop=$('chat').scrollHeight;}
+function langCode(){return $('language').value==='Hindi'?'hi-IN':$('language').value==='Marathi'?'mr-IN':'en-IN';}
+function speak(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=langCode();const prefix=u.lang.split('-')[0];const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(x=>x.lang.toLowerCase().startsWith(prefix));if(v)u.voice=v;speechSynthesis.speak(u);}
+const APPS_SCRIPT_URL = 'https://script.google.com/a/macros/credgenics.com/s/AKfycbwuWyQ2ozYPonEwJgomXmwea70g-xTwHPI9VR22f2lyGj0RaJWuouhspixzEPf5XIhT/exec';
+const backendFrame = document.createElement('iframe');
+backendFrame.id='backendFrame'; backendFrame.title='Apps Script backend bridge';
+backendFrame.style.cssText='position:absolute;width:1px;height:1px;left:-10px;top:-10px;border:0;opacity:0';
+document.body.appendChild(backendFrame);
+let bridgeReady=false, requestCounter=0; const pendingCalls=new Map();
+backendFrame.src=APPS_SCRIPT_URL+'?bridge=1';
+window.addEventListener('message',function(event){
+ if(event.source!==backendFrame.contentWindow) return;
+ if(event.origin!=='https://script.google.com' && event.origin!=='https://script.googleusercontent.com') return;
+ const d=event.data||{};
+ if(d.type==='TATA_DEMO_BRIDGE_READY'){bridgeReady=true;$('connection').textContent='Backend bridge ready';refreshCRM();return;}
+ if(d.type==='TATA_DEMO_RESULT' && pendingCalls.has(d.id)){
+  const p=pendingCalls.get(d.id);pendingCalls.delete(d.id);
+  d.ok?p.resolve(d.result):p.reject(new Error(d.error||'Backend error'));
+ }
+});
+function callServer(fn,args){return new Promise((resolve,reject)=>{
+ if(!bridgeReady){reject(new Error('Backend bridge is not ready. Check Apps Script deployment and reload.'));return;}
+ const id='req-'+(++requestCounter);pendingCalls.set(id,{resolve,reject});
+ backendFrame.contentWindow.postMessage({type:'TATA_DEMO_CALL',id,fn,args:args||{}},'*');
+ setTimeout(()=>{if(pendingCalls.has(id)){pendingCalls.delete(id);reject(new Error('Backend request timed out.'));}},30000);
+});}
+function detectIntent(t){const s=t.toLowerCase();if(/site visit|visit|appointment|schedule|भेट|साइट|अपॉइंटमेंट|बुक/.test(s))return'Site Visits';if(/price|budget|buy|purchase|bhk|flat|apartment|खरीद|खरेदी|किंमत|बजेट|फ्लॅट/.test(s))return'Presales';return'Enquiry';}
+document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{window.selectedJourney=b.dataset.module;document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('active',x===b));});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('message').value=b.dataset.prompt;send();});
+$('callCondition').onchange=()=>{$('telemetryMode').textContent=$('callCondition').value;};
+$('project').onchange=()=>{const names={ORBIS:'Orbis Phase 1',PARK:'Intellion Park',SQUARE:'Intellion Square'};currentProjectName=names[$('project').value]||'';$('projectStatus').textContent=currentProjectName?'Project: '+currentProjectName+' (Manually selected)':'Project: Awaiting customer query or manual selection.';$('telemetryProject').textContent=currentProjectName||'Awaiting identification';};
+async function send(text){
+ text=(text||$('message').value).trim();if(!text||busy)return;
+ $('message').value='';addBubble(text,'customer');
+ const module=window.selectedJourney&&window.selectedJourney!=='All journeys'?window.selectedJourney:detectIntent(text);
+ currentIntent=module;$('telemetryIntent').textContent=module;
+ busy=true;$('send').disabled=true;$('toast').textContent='AI is preparing a response…';
+ try{
+  const res=await callServer('askAssistant',{message:text,history:history,language:$('language').value,module:module,selectedProject:$('project').value,callCondition:$('callCondition').value});
+  const reply=res.reply||'Please try again.';
+  history.push({role:'user',text:text},{role:'assistant',text:reply});
+  addBubble(reply,'assistant');if($('speakReplies').checked)speak(reply);
+  if(res.projectName){currentProjectName=res.projectName;$('projectStatus').textContent='Project: '+res.projectName+(res.projectStatus==='manual'?' (Manually selected)':' (Automatically identified)');$('telemetryProject').textContent=res.projectName;}
+  else{$('projectStatus').textContent='Project: Not identified. Please select a project or clarify your enquiry.';$('telemetryProject').textContent='Awaiting identification';}
+  if(/human|executive|representative|callback|call me/i.test(text)){ $('escalation').textContent='Human follow-up requested'; }
+  if(module==='Site Visits'){
+   $('visitSlot').textContent='Request discussed — not booked';
+   await callServer('saveCRMRecord',{type:'visit',name:$('buyerName').value,mobile:$('buyerPhone').value,project:res.projectName||currentProjectName,date:$('visitDate').value||'Not provided',time:$('visitTime').value||'Not provided',visitors:$('visitors').value||'Not provided',notes:'Demo site visit request only. Pending Tata Realty team confirmation.'});
+  } else if(module==='Enquiry'){
+   await callServer('saveCRMRecord',{type:'enquiry',name:$('buyerName').value,mobile:$('buyerPhone').value,language:$('language').value,category:'Project enquiry',query:text,resolution:reply});
+  }
+  await callServer('saveCRMRecord',{type:'call',language:$('language').value,intent:module,summary:'Project: '+(res.projectName||'Not identified')+' | '+text+' | '+reply,outcome:'Demo interaction'});
+  await refreshCRM();$('toast').textContent='';
+ }catch(e){$('toast').textContent='Error: '+e.message;addBubble('I am sorry. I could not process that request. Please try again.','assistant');}
+ finally{busy=false;$('send').disabled=false;$('message').focus();}
+}
+$('send').onclick=()=>send();
+$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+$('stop').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();if(window.recognition)recognition.stop();};
+$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('toast').textContent='Speech recognition unavailable. Use text input or check Chrome permissions.';return;}const rec=new SR();window.recognition=rec;rec.lang=langCode();rec.continuous=false;rec.interimResults=false;rec.onstart=()=>{$('mic').textContent='Listening…';$('toast').textContent='Listening. Please speak now.';};rec.onresult=e=>{const transcript=e.results[0][0].transcript;$('message').value=transcript;send(transcript);};rec.onerror=e=>$('toast').textContent='Microphone error: '+e.error;rec.onend=()=>{$('mic').textContent='🎙 Speak';};try{rec.start();}catch(e){$('toast').textContent='Unable to start microphone. Try again.';}};
+$('saveLead').onclick=async()=>{
+ const record={name:$('buyerName').value,mobile:$('buyerPhone').value,language:$('language').value,project:currentProjectName||$('project').options[$('project').selectedIndex].text,configuration:$('configuration').value,budget:$('budget').value,timeline:$('timeline').value,purpose:$('purpose').value,propertyType:currentProjectName==='Orbis Phase 1'?'Residential':'Commercial',notes:'Captured through Credgenics x Tata Realty demo. Call scenario: '+$('callCondition').value,consent:$('consent').checked};
+ if(!record.project||record.project==='Automatic project identification') { $('ackStatus').textContent='Please identify or select a project before saving the lead.';return;}
+ try{const result=await callServer('saveLeadFromForm',record);$('ackStatus').textContent='Lead saved in demo CRM ('+result.id+'). WhatsApp acknowledgement simulated only — no message sent.';$('waTelemetry').textContent='Simulated acknowledgement';await refreshCRM();}
+ catch(e){$('ackStatus').textContent='Unable to save lead: '+e.message;}
+};
+$('reset').onclick=()=>{history=[];currentProjectName='';currentIntent='Greeting';$('chat').innerHTML='';addBubble('Welcome to the Tata Realty AI Voice Assistant demonstration. Which project would you like to explore?','assistant');$('project').value='';$('project').onchange();$('telemetryIntent').textContent='Greeting';$('visitSlot').textContent='Not booked';$('escalation').textContent='AI handling';$('waTelemetry').textContent='Not triggered';$('ackStatus').textContent='WhatsApp/SMS acknowledgement: Not triggered.';if(window.speechSynthesis)speechSynthesis.cancel();};
+async function refreshCRM(){try{const s=await callServer('getDashboardStats');$('leads').textContent=s.leads;$('visits').textContent=s.visits;$('enquiries').textContent=s.enquiries;$('calls').textContent=s.calls;const rows=await callServer('getRecentRecords');$('records').innerHTML=rows.length?rows.map(r=>'<div class="record"><b>'+esc(r.type)+'</b><br>'+esc(r.detail)+'<br><small>'+esc(r.timestamp)+'</small></div>').join(''):'<small>No CRM records yet.</small>';$('connection').textContent='Connected to Google Sheets';}catch(e){$('connection').textContent='CRM connection issue';$('toast').textContent=e.message;}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+window.onload=()=>{refreshCRM();$('telemetryMode').textContent=$('callCondition').value;if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};};
+</script>
+</body>
+</html>
