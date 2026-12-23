@@ -163,15 +163,34 @@ backendFrame.style.cssText='position:absolute;width:1px;height:1px;left:-10px;to
 document.body.appendChild(backendFrame);
 let bridgeReady=false, requestCounter=0; const pendingCalls=new Map();
 backendFrame.src=APPS_SCRIPT_URL+'?bridge=1';
-window.addEventListener('message',function(event){
- if(event.source!==backendFrame.contentWindow) return;
- if(event.origin!=='https://script.google.com' && event.origin!=='https://script.googleusercontent.com') return;
- const d=event.data||{};
- if(d.type==='TATA_DEMO_BRIDGE_READY'){bridgeReady=true;$('connection').textContent='Backend bridge ready';refreshCRM();return;}
- if(d.type==='TATA_DEMO_RESULT' && pendingCalls.has(d.id)){
-  const p=pendingCalls.get(d.id);pendingCalls.delete(d.id);
-  d.ok?p.resolve(d.result):p.reject(new Error(d.error||'Backend error'));
- }
+
+window.addEventListener('message', function(event) {
+  const trustedOrigin =
+    event.origin === 'https://script.google.com' ||
+    event.origin === 'https://script.googleusercontent.com' ||
+    event.origin.endsWith('.script.googleusercontent.com');
+
+  if (!trustedOrigin) return;
+
+  const d = event.data || {};
+
+  if (d.type === 'TATA_DEMO_BRIDGE_READY') {
+    bridgeReady = true;
+    $('connection').textContent = 'Backend bridge ready';
+    refreshCRM();
+    return;
+  }
+
+  if (d.type === 'TATA_DEMO_RESULT' && pendingCalls.has(d.id)) {
+    const p = pendingCalls.get(d.id);
+    pendingCalls.delete(d.id);
+
+    if (d.ok) {
+      p.resolve(d.result);
+    } else {
+      p.reject(new Error(d.error || 'Backend error'));
+    }
+  }
 });
 function callServer(fn,args){return new Promise((resolve,reject)=>{
  if(!bridgeReady){reject(new Error('Backend bridge is not ready. Check Apps Script deployment and reload.'));return;}
